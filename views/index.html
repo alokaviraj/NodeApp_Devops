@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Community Connect - Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <!-- <div class="nav-left">
+                <a href="#" class="brand">@lok</a>
+            </div> -->
+
+            <!-- <nav>
+      <div class="nav-left">
+        <a href="/">Home</a>
+        <a href="#">Blog</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </div> -->
+
+            <div class="burger" id="burger">
+                &#9776; <!-- hamburger icon -->
+            </div>
+            <div class="nav-links" id="nav-links">
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Services</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="nav-right">
+                <a href="/login.html">Login</a>
+                <a href="/signup.html">Sign Up</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+        <div id="welcome">
+            <h1>Welcome to Community Connect</h1>
+            <p>Join interest-based communities in your city</p>
+        </div>
+
+        <label for="citySelect">Choose your City:</label>
+        <select id="citySelect">
+            <option value="">-- Select City --</option>
+            <option value="New Delhi">New Delhi</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Gurugram">Gurugram</option>
+        </select>
+        <button onclick="goToDashboard()">Submit</button>
+    </main>
+
+    <script>
+        function goToDashboard() {
+            const city = document.getElementById('citySelect').value;
+            if (!city) return alert('Please select a city');
+            // redirect to dashboard.html with city in query string
+            window.location.href = `/dashboard.html?city=${encodeURIComponent(city)}`;
+        }
+
+        const burger = document.getElementById('burger');
+        const navLinks = document.getElementById('nav-links');
+
+        burger.addEventListener('click', () => {
+            navLinks.classList.toggle('show');
+        });
+    </script>
+</body>
+
+</html>

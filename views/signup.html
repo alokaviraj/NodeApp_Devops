@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up - Community App</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <main>
+    <div class="logo">Community</div>
+    <h2>Create your account</h2>
+
+    <form id="signupForm">
+      <label>
+        Username:
+        <input type="text" id="username" name="username" required placeholder="Choose a username" />
+      </label>
+
+      <label>
+        Password:
+        <input type="password" id="password" name="password" required placeholder="Create a password" />
+      </label>
+
+      <label>
+        City:
+        <select id="city" name="city" required>
+          <option value="" disabled selected>-- Select City --</option>
+          <option value="New Delhi">New Delhi</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Bengaluru">Bengaluru</option>
+          <option value="Hyderabad">Hyderabad</option>
+          <option value="Gurugram">Gurugram</option>
+        </select>
+      </label>
+
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <p>
+      Already have an account? <a href="/login.html">Login</a>
+    </p>
+
+    <div class="circle1"></div>
+    <div class="circle2"></div>
+  </main>
+
+  <script>
+    const form = document.getElementById('signupForm');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const username = form.username.value.trim();
+      const password = form.password.value;
+      const city = form.city.value;
+
+      try {
+        const res = await fetch('/api/auth/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password, city })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          alert('Signup successful! Redirecting to login...');
+          window.location.href = '/login.html';
+        } else {
+          alert(data.error || 'Signup failed.');
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Error signing up.');
+      }
+    });
+  </script>
+</body>
+</html>

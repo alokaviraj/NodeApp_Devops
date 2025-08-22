@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - Community App</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <main>
+    <div class="logo">Community</div>
+    <h2>Good to see you again</h2>
+
+    <form id="loginForm">
+      <label>
+        Username:
+        <input type="text" name="username" required placeholder="e.g. johndoe" />
+      </label>
+
+      <label>
+        Password:
+        <input type="password" name="password" required placeholder="Enter your password" />
+      </label>
+
+      <button type="submit">Sign in</button>
+    </form>
+
+    <p>
+      Don't have an account? <a href="/signup.html">Sign Up</a>
+    </p>
+    <p id="errorMsg"></p>
+
+    <div class="circle1"></div>
+    <div class="circle2"></div>
+  </main>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const errorMsg = document.getElementById('errorMsg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorMsg.textContent = '';
+
+      const formData = new FormData(form);
+      const data = {
+        username: formData.get('username').trim(),
+        password: formData.get('password')
+      };
+
+      try {
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          errorMsg.textContent = result.error || 'Login failed';
+          return;
+        }
+
+        localStorage.setItem('token', result.token);
+        localStorage.setItem('username', result.username);
+        localStorage.setItem('city', result.city);
+
+        window.location.href = '/index.html';
+
+      } catch (err) {
+        errorMsg.textContent = 'An error occurred. Please try again.';
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>

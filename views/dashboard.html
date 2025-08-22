@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Community Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <nav>
+      <div class="nav-left">
+        <a href="/">Home</a>
+        <a href="#">Blog</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="nav-right">
+        <a href="/login.html">Login</a>
+        <a href="/signup.html">Sign Up</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <h2>Hello, <span id="usernameDisplay"></span> 👋</h2>
+    <h3>Communities in <span id="selectedCity"></span>:</h3>
+    <div id="communityList">Loading...</div>
+
+    <!-- CREATE NEW COMMUNITY -->
+    <br>
+    <button onclick="showRequestForm()">Request to Create a New Community</button>
+    <div id="requestForm" style="display: none;">
+      <h4>Create New Community</h4>
+      <input type="text" id="newCommunityName" placeholder="Community Name" required />
+      <textarea id="newCommunityDesc" placeholder="Short Description"></textarea>
+      <button onclick="submitCommunityRequest()">Submit Request</button>
+    </div>
+  </main>
+
+  <script>
+    const token = localStorage.getItem('token');
+    const username = localStorage.getItem('username');
+    document.getElementById('usernameDisplay').textContent = username || 'Guest';
+
+    // Get city from query string
+    const params = new URLSearchParams(window.location.search);
+    const city = params.get('city');
+    document.getElementById('selectedCity').textContent = city || '[Unknown]';
+
+    const communityList = document.getElementById('communityList');
+
+    // ✅ Load communities
+    if (city) {
+      fetch(`/api/communities?city=${encodeURIComponent(city)}`)
+        .then(res => res.json())
+        .then(communities => {
+          communityList.innerHTML = '';
+          if (communities.length === 0) {
+            communityList.innerHTML = '<p>No communities found.</p>';
+          } else {
+            communities.forEach(comm => {
+              const div = document.createElement('div');
+              div.className = 'community-card';
+              div.innerHTML = `
+                <strong>${comm.name}</strong><br>
+                <small>${comm.description || 'No description'}</small><br>
+                <button onclick="requestToJoin('${comm._id}')">Request to Join</button>
+              `;
+              communityList.appendChild(div);
+            });
+          }
+        })
+        .catch(() => {
+          communityList.innerHTML = '<p>Error loading communities.</p>';
+        });
+    }
+
+    // ✅ Request to join community
+    function requestToJoin(communityId) {
+      if (!token) return alert('You must be logged in');
+      fetch(`/api/communities/${communityId}/join`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${token}` }
+      })
+        .then(res => res.json())
+        .then(result => {
+          alert(result.message || 'Request sent');
+        })
+        .catch(() => {
+          alert('Error sending request');
+        });
+    }
+
+    // ✅ Show form
+    function showRequestForm() {
+      document.getElementById('requestForm').style.display = 'block';
+    }
+
+    // ✅ Submit new community request
+    function submitCommunityRequest() {
+      const name = document.getElementById('newCommunityName').value;
+      const desc = document.getElementById('newCommunityDesc').value;
+      if (!name || !city) return alert('Enter all fields');
+
+      fetch('/api/communities/create-request', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ name, city, description: desc })
+      })
+        .then(res => res.json())
+        .then(result => {
+          alert(result.message || 'Request submitted for approval');
+        })
+        .catch(() => {
+          alert('Error submitting request');
+        });
+    }
+  </script>
+</body>
+</html>

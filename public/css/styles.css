@@ -1,0 +1,356 @@
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+
+    /*nav bar*/
+
+
+
+
+
+    /*inde.html*/
+    body {
+        margin: 0;
+        background: #fff5e6;
+        font-family: 'Inter', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: #333;
+    }
+
+    main {
+        background: #fff;
+        padding: 40px 50px;
+        border-radius: 12px;
+        box-shadow: 0 20px 40px rgb(0 0 0 / 0.1);
+        width: 350px;
+        text-align: center;
+        position: relative;
+    }
+
+    .logo {
+        font-weight: 700;
+        font-size: 24px;
+        color: #f16725;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        margin: 0 0 25px 0;
+        font-weight: 700;
+        font-size: 22px;
+        color: #222;
+    }
+
+    label {
+        display: block;
+        text-align: left;
+        font-size: 14px;
+        margin-bottom: 6px;
+        color: #555;
+        font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+        width: 92%;
+        padding: 10px 14px;
+        margin-bottom: 20px;
+        border: 1.5px solid #ddd;
+        border-radius: 6px;
+        font-size: 15px;
+        transition: border-color 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+        outline: none;
+        border-color: #f16725;
+        box-shadow: 0 0 6px #f16725aa;
+    }
+
+    button[type="submit"] {
+        background: linear-gradient(90deg, #26a541, #04b948);
+        border: none;
+        color: white;
+        font-weight: 600;
+        font-size: 16px;
+        padding: 12px 0;
+        width: 100%;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    button[type="submit"]:hover {
+        background: linear-gradient(90deg, #1f8f37, #039e3f);
+    }
+
+    p {
+        font-size: 14px;
+        margin-top: 15px;
+    }
+
+    p a {
+        color: #0066cc;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    p a:hover {
+        text-decoration: underline;
+    }
+
+    #errorMsg {
+        color: red;
+        margin-top: 10px;
+        min-height: 20px;
+        font-weight: 600;
+    }
+
+    /* Decorative circles */
+    .circle1,
+    .circle2 {
+        position: absolute;
+        border-radius: 50%;
+        background: #f16725;
+        opacity: 0.15;
+        z-index: -1;
+    }
+
+    .circle1 {
+        width: 90px;
+        height: 90px;
+        top: -40px;
+        right: -40px;
+    }
+
+    .circle2 {
+        width: 60px;
+        height: 60px;
+        bottom: -30px;
+        left: -30px;
+    }
+
+    /* Style for the select dropdown */
+    select {
+        width: 100%;
+        padding: 12px 15px;
+        margin-top: 6px;
+        margin-bottom: 16px;
+        border: 1.5px solid #ccc;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+        font-size: 16px;
+        color: #333;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        cursor: pointer;
+        transition: border-color 0.3s ease;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Focus effect for accessibility */
+    select:focus {
+        border-color: #00c853;
+        outline: none;
+        background-color: #fff;
+        box-shadow: 0 0 6px #00c853aa;
+    }
+
+    /* Option styles */
+    select option {
+        padding: 12px;
+    }
+
+    /* Adding a dropdown arrow using a background image */
+    select {
+        background-image:
+            url("data:image/svg+xml;charset=US-ASCII,%3Csvg width='10' height='7' viewBox='0 0 10 7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23999' stroke-width='1.5'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        background-size: 10px 7px;
+    }
+
+    /* For small devices, make sure form fields keep nice spacing */
+    @media (max-width: 400px) {
+        select {
+            font-size: 14px;
+        }
+    }
+
+
+
+    /* index.html */
+    /* Base reset */
+    body {
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(to bottom right, #fef9f4, #e0f7fa);
+        color: #333;
+    }
+
+
+
+    /* Navbar styles */
+    header {
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 100;
+        background: white;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    nav {
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+        flex-wrap: wrap;
+    }
+
+    .nav-left .brand {
+        font-weight: 700;
+        font-size: 24px;
+        color: #f16725;
+        text-decoration: none;
+    }
+
+    .nav-left a,
+    .nav-right a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 600;
+        margin: 0 10px;
+        transition: color 0.3s ease;
+    }
+
+    .nav-right a {
+        background-color: #00c853;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+    }
+
+    .nav-right a:hover {
+        background-color: #00a843;
+    }
+
+
+    /* Burger button */
+    .burger {
+        display: none;
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    /* Responsive styles */
+    @media (max-width: 768px) {
+        .burger {
+            display: block;
+        }
+
+        .nav-links {
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* .nav-links a {
+            margin: 10px 0;
+        } */
+
+        .nav-links.show {
+            display: flex;
+        }
+    }
+
+
+
+    /* Main container */
+    main {
+        padding: 40px 20px;
+        max-width: 800px;
+        margin: 60px auto;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Welcome section */
+    #welcome {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    #welcome h1 {
+        font-size: 36px;
+        color: #333;
+    }
+
+    #welcome p {
+        font-size: 18px;
+        color: #666;
+    }
+
+    /* Inputs, selects, textarea */
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        margin-bottom: 20px;
+        border: 1.5px solid #ccc;
+        border-radius: 6px;
+        font-size: 15px;
+    }
+
+    /* Select styling */
+    select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23666' stroke-width='2'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 12px 8px;
+        background-color: #fff;
+    }
+
+    /* Buttons */
+    button {
+        background-color: #00c853;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #00a843;
+    }
+
+    /* Community card */
+    .community-card {
+        padding: 10px;
+        background: #f9f9f9;
+        border-radius: 6px;
+        margin-bottom: 15px;
+    }
+
+    /* Request form */
+    #requestForm {
+        margin-top: 20px;
+        background: #f1f8e9;
+        padding: 20px;
+        border-radius: 8px;
+    }
